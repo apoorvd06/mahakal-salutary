@@ -397,22 +397,20 @@ def render_home():
                 unsafe_allow_html=True,
             )
             # Skill Development opens the registered internal dashboard page.
-            if item["title"] == "Skill Development":
-                st.page_link(
-                    skill_page,
-                    label=item["cta"],
-                    use_container_width=True,
-                )
-            else:
-                wa_url = (
-                    f"https://wa.me/{PHONE_DIGITS}"
-                    f"?text={quote(item['message'])}"
-                )
-                st.link_button(
-                    item["cta"],
-                    wa_url,
-                    use_container_width=True,
-                )
+    if item["title"] == "Skill Development":
+        skill_page = Path(__file__).resolve().parent / "pages" / "1_Skill_Development.py"
+
+        if skill_page.is_file():
+            st.page_link(
+                str(skill_page),
+                label=item["cta"],
+                use_container_width=True,
+            )
+        else:
+            st.warning(
+                "The Skill Development page file was not found. "
+                "Add pages/1_Skill_Development.py to the GitHub repository."
+            )
 
 
     st.markdown(
