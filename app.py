@@ -397,12 +397,12 @@ for col, item in zip(cols, domains):
             """,
             unsafe_allow_html=True,
         )
-        wa_url = f"https://wa.me/{PHONE_DIGITS}?text={quote(item['message'])}"
-        st.markdown(
-            f'<a class="enquiry-button" href="{wa_url}" target="_blank" rel="noopener noreferrer">'
-            f'{item["cta"]} &nbsp; ↗</a>',
-            unsafe_allow_html=True,
-        )
+        st.page_link(
+    "pages/1_Skill_Development.py",
+    label="Explore Skill Development →",
+    use_container_width=True
+)
+        
 
 st.markdown(
     f"""
