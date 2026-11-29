@@ -400,11 +400,21 @@ for col, item in zip(cols, domains):
         # Skill Development opens its dedicated course dashboard.
         # The other two services retain their WhatsApp enquiry links.
         if item["title"] == "Skill Development":
-            st.page_link(
-                "pages/1_Skill_Development.py",
-                label=item["cta"],
-                use_container_width=True,
-            )
+            # Resolve the page from the actual project directory.
+            # Streamlit requires the target page file to exist in /pages.
+            skill_page = Path(__file__).resolve().parent / "pages" / "1_Skill_Development.py"
+
+            if skill_page.is_file():
+                st.page_link(
+                    str(skill_page),
+                    label=item["cta"],
+                    use_container_width=True,
+                )
+            else:
+                st.warning(
+                    "The Skill Development page file was not found. "
+                    "Add pages/1_Skill_Development.py to the GitHub repository."
+                )
         else:
             wa_url = (
                 f"https://wa.me/{PHONE_DIGITS}"
