@@ -4,7 +4,6 @@ from shared.header import render_header
 from shared.footer import render_footer
 from shared.contact import render_contact_panel, whatsapp_link
 
-st.set_page_config(page_title="Admission Counselling | Mahakal Salutary", page_icon="✦", layout="wide")
 load_styles()
 render_header()
 

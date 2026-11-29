@@ -13,12 +13,6 @@ from config import PHONE_DIGITS
 # PAGE CONFIGURATION
 # --------------------------------------------------
 
-st.set_page_config(
-    page_title="Skill Development | Mahakal Salutary",
-    page_icon="✦",
-    layout="wide"
-)
-
 load_styles()
 render_header()
 
