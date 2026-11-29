@@ -322,6 +322,20 @@ def render_home():
             .domain-card {min-height: unset;}
             .card-description {min-height: unset;}
         }
+        /* Skill Development button styling */
+        div[data-testid="stPageLink"] a {
+            background-color: #10158B !important;
+            color: #FFFFFF !important;
+            border: 1px solid #C6A15B !important;
+            border-radius: 8px !important;
+            font-weight: 600 !important;
+        }
+
+        div[data-testid="stPageLink"] a:hover {
+            background-color: #C6A15B !important;
+            color: #10158B !important;
+            border-color: #10158B !important;
+        }
         </style>
         """,
         unsafe_allow_html=True,
