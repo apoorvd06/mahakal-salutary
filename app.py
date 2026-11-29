@@ -397,11 +397,24 @@ for col, item in zip(cols, domains):
             """,
             unsafe_allow_html=True,
         )
-        st.page_link(
-    "pages/1_Skill_Development.py",
-    label="Explore Skill Development →",
-    use_container_width=True
-)
+        # Skill Development opens its dedicated course dashboard.
+        # The other two services retain their WhatsApp enquiry links.
+        if item["title"] == "Skill Development":
+            st.page_link(
+                "pages/1_Skill_Development.py",
+                label=item["cta"],
+                use_container_width=True,
+            )
+        else:
+            wa_url = (
+                f"https://wa.me/{PHONE_DIGITS}"
+                f"?text={quote(item['message'])}"
+            )
+            st.link_button(
+                item["cta"],
+                wa_url,
+                use_container_width=True,
+            )
         
 
 st.markdown(
