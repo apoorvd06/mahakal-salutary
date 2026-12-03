@@ -1,0 +1,70 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Mahakal Salutary{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="navbar">
+
+        <div class="nav-container">
+
+            <a href="/" class="brand">
+                <img src="{% static 'images/logo.jpeg' %}" alt="Mahakal Salutary Logo">
+                <span>Mahakal Salutary</span>
+            </a>
+
+            <nav class="nav-links">
+                <a href="/">Home</a>
+                <a href="/skills/">Skill Development</a>
+                <a href="/real-estate/">Real Estate</a>
+                <a href="/admission/">Admission Counselling</a>
+                <a href="/contact/" class="contact-btn">Contact Us</a>
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <!-- Main Content -->
+    <main>
+        {% block content %}
+
+        {% endblock %}
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+
+        <div class="footer-container">
+
+            <h2>Mahakal Salutary</h2>
+
+            <p>
+                Empowering individuals through skill development,
+                real estate services and admission guidance.
+            </p>
+
+            <p class="copyright">
+                © 2026 Mahakal Salutary. All Rights Reserved.
+            </p>
+
+        </div>
+
+    </footer>
+
+    <script src="{% static 'js/main.js' %}"></script>
+
+</body>
+</html>

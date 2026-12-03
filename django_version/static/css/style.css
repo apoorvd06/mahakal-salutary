@@ -1,0 +1,147 @@
+/* Global Settings */
+:root {
+    --primary: #080A9A;
+    --primary-dark: #03046F;
+    --gold: #BC9C6E;
+    --gold-light: #E5D0A5;
+    --white: #FFFFFF;
+    --light-bg: #F5F6FA;
+    --text-dark: #252525;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: var(--text-dark);
+    background: var(--white);
+    line-height: 1.6;
+}
+
+/* Navigation */
+.navbar {
+    background: var(--white);
+    border-bottom: 3px solid var(--gold);
+    padding: 12px 5%;
+}
+
+.nav-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1400px;
+    margin: auto;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: var(--primary);
+    font-size: 21px;
+    font-weight: bold;
+}
+
+.brand img {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--primary);
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--gold);
+}
+
+.contact-btn {
+    background: var(--primary);
+    color: var(--white) !important;
+    padding: 10px 18px;
+    border-radius: 6px;
+}
+
+.contact-btn:hover {
+    background: var(--gold);
+}
+
+/* Main Content */
+main {
+    min-height: 70vh;
+}
+
+/* Footer */
+.footer {
+    background: var(--primary-dark);
+    color: var(--white);
+    padding: 45px 5%;
+    text-align: center;
+}
+
+.footer h2 {
+    color: var(--gold);
+    margin-bottom: 12px;
+}
+
+.footer p {
+    margin-bottom: 12px;
+}
+
+.copyright {
+    border-top: 1px solid rgba(255,255,255,0.2);
+    padding-top: 15px;
+    margin-top: 25px;
+    font-size: 14px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+
+    .nav-container {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+}
+.hero {
+    min-height: 450px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 40px 20px;
+    background: var(--light-bg);
+}
+
+.hero h1 {
+    color: var(--primary);
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 18px;
+    max-width: 650px;
+}
