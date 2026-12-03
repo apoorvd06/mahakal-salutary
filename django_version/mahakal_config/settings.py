@@ -38,6 +38,9 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'core',
+    'skills',
+    'real_estate',
+    'admission_counselling',
 ]
 
 MIDDLEWARE = [
