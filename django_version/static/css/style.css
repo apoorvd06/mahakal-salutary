@@ -536,3 +536,133 @@
         font-size: 29px;
     }
 }
+
+/* Footer */
+.footer {
+    background: #10158B;
+    color: #FFFFFF;
+    padding: 55px 8% 20px;
+}
+
+.footer-container {
+    max-width: 1250px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1fr;
+    gap: 40px;
+    padding-bottom: 35px;
+}
+
+.footer-brand h2 {
+    color: #FFFFFF;
+    font-size: 23px;
+}
+
+.footer-brand span {
+    color: #C6A15B;
+    font-size: 13px;
+    letter-spacing: 3px;
+    font-weight: bold;
+}
+
+.footer-brand p {
+    margin-top: 18px;
+    line-height: 1.8;
+    color: #E5E5E5;
+}
+
+.footer h3 {
+    color: #C6A15B;
+    margin-bottom: 18px;
+}
+
+.footer-contact p {
+    margin-bottom: 10px;
+    line-height: 1.7;
+    color: #EEEEEE;
+}
+
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.footer-links a {
+    color: #FFFFFF;
+    text-decoration: none;
+    margin-bottom: 12px;
+    transition: 0.3s;
+}
+
+.footer-links a:hover {
+    color: #C6A15B;
+}
+
+.copyright {
+    border-top: 1px solid rgba(255,255,255,0.25);
+    padding-top: 20px;
+    text-align: center;
+    font-size: 13px;
+    color: #DDDDDD;
+}
+
+@media (max-width: 768px) {
+    .footer-container {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+}
+
+/* Services Section Enhancement */
+.services {
+    background: #FAF9F6;
+}
+
+.service-card {
+    background: #FFFFFF;
+    border: 1px solid #E5D0A5;
+    border-top: 4px solid #10158B;
+    border-radius: 10px;
+    transition: 0.3s ease;
+}
+
+.service-card:hover {
+    border-top-color: #C6A15B;
+    transform: translateY(-6px);
+    box-shadow: 0 8px 24px rgba(16, 21, 139, 0.12);
+}
+
+.service-number {
+    color: #C6A15B;
+}
+
+.service-card h3 {
+    color: #10158B;
+}
+
+.service-link {
+    display: inline-block;
+    background: #10158B;
+    color: #FFFFFF !important;
+    padding: 11px 20px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    border: 1px solid #10158B;
+    transition: 0.3s ease;
+}
+
+.service-link:hover {
+    background: #C6A15B;
+    border-color: #C6A15B;
+    color: #FFFFFF !important;
+}
+.section-heading h2 {
+    color: #10158B;
+}
+
+.section-heading span {
+    color: #C6A15B;
+}
