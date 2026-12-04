@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+
+{% block title %}Skill Development | Mahakal Salutary{% endblock %}
+
+{% block content %}
+
+<!-- Skill Development Hero -->
+<section class="skill-hero">
+
+    <span>MAHAKAL SALUTARY CONSULTANCY HUB</span>
+
+    <h1>Discover Skills. Build Your Future.</h1>
+
+    <p>
+        Explore professional courses across multiple domains.
+        Find the right learning opportunity for your career goals.
+    </p>
+
+</section>
+
+
+<!-- Course Section -->
+<section class="course-section">
+
+    <div class="course-heading">
+        <h2>Explore Our Courses</h2>
+        <p>{{ course_count }} courses available</p>
+    </div>
+
+
+    <!-- Search and Filters -->
+    <form method="GET" class="course-filters">
+
+        <input
+            type="text"
+            name="search"
+            placeholder="Search courses..."
+            value="{{ search_query }}"
+        >
+
+        <select name="domain">
+            <option value="">All Domains</option>
+
+            {% for domain in domains %}
+                <option
+                    value="{{ domain }}"
+                    {% if selected_domain == domain %}selected{% endif %}
+                >
+                    {{ domain }}
+                </option>
+            {% endfor %}
+
+        </select>
+
+
+        <select name="language">
+            <option value="">All Languages</option>
+
+            {% for language in languages %}
+                <option
+                    value="{{ language }}"
+                    {% if selected_language == language %}selected{% endif %}
+                >
+                    {{ language }}
+                </option>
+            {% endfor %}
+
+        </select>
+
+
+        <button type="submit">Apply Filters</button>
+
+        <a href="{% url 'skill_development' %}" class="reset-filter">
+            Reset
+        </a>
+
+    </form>
+
+
+    <!-- Course Cards -->
+    <div class="course-grid">
+
+        {% for course in courses %}
+
+            <div class="course-card">
+
+                {% if course.featured|lower == "yes" %}
+                    <span class="featured-badge">FEATURED</span>
+                {% endif %}
+
+                <span class="course-domain">
+                    {{ course.domain }}
+                </span>
+
+                <h3>{{ course.course_name }}</h3>
+
+                <p>
+                    <strong>Duration:</strong>
+                    {{ course.duration }}
+                </p>
+
+                <p>
+                    <strong>Languages:</strong>
+                    {{ course.languages }}
+                </p>
+
+                <a
+                    href="{{ course.whatsapp_url }}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="course-enquiry"
+                >
+                    Enquire on WhatsApp →
+                </a>
+
+            </div>
+
+        {% empty %}
+
+            <div class="no-courses">
+                <h3>No courses found</h3>
+                <p>Try changing your search or filters.</p>
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}
