@@ -259,16 +259,79 @@
 }
 
 /* Navigation Responsive */
-@media (max-width: 1000px) {
+/* Mobile Menu Button - Hidden on Desktop */
+.menu-toggle {
+    display: none;
+    background: #10158B;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 13px;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+/* Tablet and Mobile Navigation */
+@media (max-width: 900px) {
+
     .nav-container {
-        flex-direction: column;
-        gap: 15px;
+        flex-direction: row;
+        justify-content: space-between;
+        position: relative;
+        gap: 10px;
+    }
+
+    .menu-toggle {
+        display: block;
     }
 
     .nav-links {
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 15px;
+        display: none;
+        position: absolute;
+        top: calc(100% + 13px);
+        left: -5%;
+        width: 110%;
+        box-sizing: border-box;
+        background: #FFFFFF;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 12px 20px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        border-top: 3px solid #C6A15B;
+        z-index: 1000;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .nav-links a {
+        padding: 13px 10px;
+        border-bottom: 1px solid #EEEEEE;
+    }
+
+    .nav-links .contact-btn {
+        text-align: center;
+        margin-top: 10px;
+    }
+}
+
+/* Small Mobile Screens */
+@media (max-width: 480px) {
+
+    .brand {
+        font-size: 17px;
+        gap: 8px;
+    }
+
+    .brand img {
+        width: 45px;
+        height: 45px;
+    }
+
+    .navbar {
+        padding: 10px 5%;
     }
 }
 

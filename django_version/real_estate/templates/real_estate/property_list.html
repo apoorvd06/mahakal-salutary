@@ -1,90 +1,165 @@
 {% extends "base.html" %}
 
-{% block title %}{{ property.title }} | Mahakal Salutary{% endblock %}
+{% block title %}Properties in Nagpur | Mahakal Salutary{% endblock %}
 
 {% block content %}
 
-<section class="property-detail-page">
+<section class="property-page">
 
-    <div class="detail-header">
-        <h1>{{ property.title }}</h1>
-        <p>📍 {{ property.locality }}, Nagpur, Maharashtra</p>
+    <div class="property-header">
+        <h1>Properties in Nagpur</h1>
+        <p>Find the right property for your future.</p>
     </div>
 
-    <!-- Property Image Gallery -->
-    <div class="property-gallery">
+    <div class="property-container">
 
-        {% for image in property.images.all %}
+        <!-- FILTER SECTION -->
+        <aside class="property-filters">
 
-            <div class="gallery-item">
-                <img src="{{ image.image.url }}" alt="{{ image.caption|default:property.title }}">
-            </div>
+            <h3>Filter Properties</h3>
 
-        {% empty %}
+            <form method="GET">
 
-            <div class="no-image">
-                No property images available
-            </div>
+                <label>Property Category</label>
 
-        {% endfor %}
+                <select name="category">
 
-    </div>
+                    <option value="">All Categories</option>
 
-    <div class="detail-layout">
+                    <option value="residential"
+                        {% if selected_category == 'residential' %}selected{% endif %}>
+                        Residential
+                    </option>
 
-        <div class="detail-main">
+                    <option value="commercial"
+                        {% if selected_category == 'commercial' %}selected{% endif %}>
+                        Commercial
+                    </option>
 
-            <h2>Property Description</h2>
-            <p>{{ property.description }}</p>
+                    <option value="plot"
+                        {% if selected_category == 'plot' %}selected{% endif %}>
+                        Plots / Land
+                    </option>
 
-            <h2>Property Specifications</h2>
+                </select>
 
-            <div class="spec-grid">
+                <label>Locality</label>
 
-                <div>
-                    <strong>Category</strong>
-                    <p>{{ property.get_category_display }}</p>
+                <input
+                    type="text"
+                    name="locality"
+                    placeholder="Enter locality"
+                    value="{{ selected_locality|default:'' }}"
+                >
+
+                <label>Minimum Price (₹)</label>
+
+                <input
+                    type="number"
+                    name="min_price"
+                    placeholder="Minimum budget"
+                    value="{{ min_price|default:'' }}"
+                >
+
+                <label>Maximum Price (₹)</label>
+
+                <input
+                    type="number"
+                    name="max_price"
+                    placeholder="Maximum budget"
+                    value="{{ max_price|default:'' }}"
+                >
+
+                <button type="submit">Apply Filters</button>
+
+                <a href="{% url 'real_estate:property_list' %}">
+                    Clear Filters
+                </a>
+
+            </form>
+
+        </aside>
+
+
+        <!-- PROPERTY RESULTS -->
+        <div class="property-results">
+
+            <h2>Available Properties ({{ properties.count }})</h2>
+
+            <div class="property-grid">
+
+                {% for property in properties %}
+
+                <div class="property-card">
+
+                    <!-- PROPERTY IMAGE -->
+
+                    {% with property.images.first as first_image %}
+
+                        {% if first_image %}
+
+                            <img
+                                src="{{ first_image.image.url }}"
+                                alt="{{ property.title }}"
+                            >
+
+                        {% else %}
+
+                            <div class="no-image">
+                                No Image Available
+                            </div>
+
+                        {% endif %}
+
+                    {% endwith %}
+
+
+                    <!-- PROPERTY INFORMATION -->
+
+                    <div class="property-info">
+
+                        <span class="property-category">
+                            {{ property.get_category_display }}
+                        </span>
+
+                        <h3>{{ property.title }}</h3>
+
+                        <p>📍 {{ property.locality }}, Nagpur</p>
+
+                        <h3 class="property-price">
+                            ₹ {{ property.price|floatformat:0 }}
+                        </h3>
+
+                        <p>{{ property.area_sqft }} sq. ft.</p>
+
+                        <p>
+                            Condition:
+                            {{ property.get_condition_display }}
+                        </p>
+
+                        <a
+                            href="{% url 'real_estate:property_detail' property.id %}"
+                            class="view-details-button"
+                        >
+                            View Details
+                        </a>
+
+                    </div>
+
                 </div>
 
-                <div>
-                    <strong>Area</strong>
-                    <p>{{ property.area_sqft }} sq. ft.</p>
+                {% empty %}
+
+                <div class="no-properties">
+                    <h3>No Properties Found</h3>
+                    <p>Try changing your search filters.</p>
                 </div>
 
-                <div>
-                    <strong>Condition</strong>
-                    <p>{{ property.get_condition_display }}</p>
-                </div>
-
-                <div>
-                    <strong>Availability</strong>
-                    <p>{{ property.get_status_display }}</p>
-                </div>
+                {% endfor %}
 
             </div>
 
         </div>
-
-        <aside class="detail-sidebar">
-
-            <h2>₹ {{ property.price|floatformat:0 }}</h2>
-
-            <p>Listed in {{ property.locality }}, Nagpur</p>
-
-            <a
-                href="https://wa.me/917776926925?text=Hello%2C%20I%20am%20interested%20in%20{{ property.title|urlencode }}%20in%20{{ property.locality|urlencode }}."
-                target="_blank"
-                rel="noopener noreferrer"
-                class="whatsapp-button">
-                Enquire on WhatsApp
-            </a>
-
-            <a href="{% url 'real_estate:property_list' %}"
-               class="back-button">
-                ← Back to Properties
-            </a>
-
-        </aside>
 
     </div>
 

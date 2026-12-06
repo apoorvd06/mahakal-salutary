@@ -13,25 +13,36 @@
 
 <body>
 
-    <!-- Navigation Bar -->
-    <header class="navbar">
+   
+   <!-- Navigation Bar -->
+<header class="navbar">
 
-        <div class="nav-container">
+    <div class="nav-container">
 
-            <a href="/" class="brand">
-                <img src="{% static 'images/logo.jpeg' %}" alt="Mahakal Salutary Logo">
-                <span>Mahakal Salutary</span>
-            </a>
+        <a href="/" class="brand">
+            <img src="{% static 'images/logo.jpeg' %}" alt="Mahakal Salutary Logo">
+            <span>Mahakal Salutary</span>
+        </a>
 
-            <nav class="nav-links">
-                <a href="/">Home</a>
-                <a href="/skills/">Skill Development</a>
-                <a href="/real-estate/">Real Estate</a>
-                <a href="/admission/">Admission Counselling</a>
-                <a href="/contact/" class="contact-btn">Contact Us</a>
-            </nav>
+        <!-- Mobile Menu Button -->
+        <button class="menu-toggle"
+                id="menu-toggle"
+                aria-label="Toggle navigation"
+                aria-expanded="false">
+            ☰
+        </button>
 
-        </div>
+        <nav class="nav-links" id="nav-links">
+            <a href="/">Home</a>
+            <a href="/skills/">Skill Development</a>
+            <a href="/real-estate/">Real Estate</a>
+            <a href="/admission/">Admission Counselling</a>
+            <a href="/contact/" class="contact-btn">Contact Us</a>
+        </nav>
+
+    </div>
+
+</header>
 
     </header>
 
@@ -83,6 +94,19 @@
     </div>
 
 </footer>
+
+<script>
+    const menuToggle = document.getElementById('menu-toggle');
+    const navLinks = document.getElementById('nav-links');
+
+    menuToggle.addEventListener('click', function () {
+        navLinks.classList.toggle('active');
+
+        const isExpanded = navLinks.classList.contains('active');
+        menuToggle.setAttribute('aria-expanded', isExpanded);
+        menuToggle.innerHTML = isExpanded ? '&times;' : '&#9776;';
+    });
+</script>
 
 </body>
 </html>
