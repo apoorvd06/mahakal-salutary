@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block title %}{{ property.title }} | Mahakal Salutary{% endblock %}
+
+{% block content %}
+
+<section class="property-detail-page">
+
+    <div class="detail-header">
+        <h1>{{ property.title }}</h1>
+        <p>📍 {{ property.locality }}, Nagpur, Maharashtra</p>
+    </div>
+
+    <!-- Property Image Gallery -->
+    <div class="property-gallery">
+
+        {% for image in property.images.all %}
+
+            <div class="gallery-item">
+                <img src="{{ image.image.url }}" alt="{{ image.caption|default:property.title }}">
+            </div>
+
+        {% empty %}
+
+            <div class="no-image">
+                No property images available
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+    <div class="detail-layout">
+
+        <div class="detail-main">
+
+            <h2>Property Description</h2>
+            <p>{{ property.description }}</p>
+
+            <h2>Property Specifications</h2>
+
+            <div class="spec-grid">
+
+                <div>
+                    <strong>Category</strong>
+                    <p>{{ property.get_category_display }}</p>
+                </div>
+
+                <div>
+                    <strong>Area</strong>
+                    <p>{{ property.area_sqft }} sq. ft.</p>
+                </div>
+
+                <div>
+                    <strong>Condition</strong>
+                    <p>{{ property.get_condition_display }}</p>
+                </div>
+
+                <div>
+                    <strong>Availability</strong>
+                    <p>{{ property.get_status_display }}</p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <aside class="detail-sidebar">
+
+            <h2>₹ {{ property.price|floatformat:0 }}</h2>
+
+            <p>Listed in {{ property.locality }}, Nagpur</p>
+
+            <a
+                href="https://wa.me/917776926925?text=Hello%2C%20I%20am%20interested%20in%20{{ property.title|urlencode }}%20in%20{{ property.locality|urlencode }}."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="whatsapp-button">
+                Enquire on WhatsApp
+            </a>
+
+            <a href="{% url 'real_estate:property_list' %}"
+               class="back-button">
+                ← Back to Properties
+            </a>
+
+        </aside>
+
+    </div>
+
+</section>
+
+{% endblock %}

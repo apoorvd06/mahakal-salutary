@@ -1,4 +1,4 @@
-from django.shortcuts import render
+from django.shortcuts import render , get_object_or_404
 from .models import Property
 
 
@@ -6,10 +6,10 @@ def property_list(request):
 
     properties = Property.objects.filter(status='available')
 
-    category = request.GET.get('category')
-    locality = request.GET.get('locality')
-    min_price = request.GET.get('min_price')
-    max_price = request.GET.get('max_price')
+    category = request.GET.get('category', '')
+    locality = request.GET.get('locality', '')
+    min_price = request.GET.get('min_price', '')
+    max_price = request.GET.get('max_price', '')
 
     if category:
         properties = properties.filter(category=category)
@@ -32,3 +32,15 @@ def property_list(request):
     }
 
     return render(request, 'real_estate/property_list.html', context)
+
+def property_detail(request, property_id):
+    property = get_object_or_404(
+        Property,
+        id=property_id
+    )
+
+    return render(
+        request,
+        'real_estate/property_detail.html',
+        {'property': property}
+    )
