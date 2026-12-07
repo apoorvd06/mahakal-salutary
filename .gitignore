@@ -1,7 +1,37 @@
+# Python
 __pycache__/
 *.py[cod]
+*.pyo
+
+# Virtual environments
 .venv/
 venv/
+env/
+
+# Environment variables and secrets
 .env
-.streamlit/secrets.toml
+.env.*
+
+# Django database
+db.sqlite3
+db.sqlite3-journal
+
+# User uploaded files
+media/
+
+# Collected static files
+staticfiles/
+
+# Logs
+*.log
+
+# IDE
+.vscode/
+.idea/
+
+# Operating system
 .DS_Store
+Thumbs.db
+
+# Streamlit leftovers
+.streamlit/secrets.toml
