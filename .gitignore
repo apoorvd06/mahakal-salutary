@@ -1,14 +1,13 @@
 # Python
 __pycache__/
 *.py[cod]
-*.pyo
 
-# Virtual environments
-.venv/
+# Virtual environment
 venv/
+.venv/
 env/
 
-# Environment variables and secrets
+# Secrets
 .env
 .env.*
 
@@ -16,22 +15,16 @@ env/
 db.sqlite3
 db.sqlite3-journal
 
-# User uploaded files
+# Uploaded files
 media/
 
-# Collected static files
+# Static files collected for production
 staticfiles/
-
-# Logs
-*.log
 
 # IDE
 .vscode/
 .idea/
 
-# Operating system
+# OS
 .DS_Store
 Thumbs.db
-
-# Streamlit leftovers
-.streamlit/secrets.toml
