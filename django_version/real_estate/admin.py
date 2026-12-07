@@ -1,10 +1,15 @@
 from django.contrib import admin
-from .models import Property, PropertyImage
+from .models import Property, PropertyImage, PropertyVideo
 
 
 class PropertyImageInline(admin.TabularInline):
     model = PropertyImage
     extra = 3
+
+
+class PropertyVideoInline(admin.TabularInline):
+    model = PropertyVideo
+    extra = 1
 
 
 @admin.register(Property)
@@ -29,7 +34,14 @@ class PropertyAdmin(admin.ModelAdmin):
 
     search_fields = ('title', 'locality')
 
-    inlines = [PropertyImageInline]
+    inlines = [PropertyImageInline, PropertyVideoInline]
 
 
-admin.site.register(PropertyImage)
+@admin.register(PropertyImage)
+class PropertyImageAdmin(admin.ModelAdmin):
+    list_display = ('property', 'caption')
+
+
+@admin.register(PropertyVideo)
+class PropertyVideoAdmin(admin.ModelAdmin):
+    list_display = ('property', 'title', 'video_type')

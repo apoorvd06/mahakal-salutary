@@ -1,4 +1,4 @@
-from django.shortcuts import render , get_object_or_404
+from django.shortcuts import render, get_object_or_404
 from .models import Property
 
 
@@ -25,6 +25,7 @@ def property_list(request):
 
     context = {
         'properties': properties,
+        'categories': Property.CATEGORY_CHOICES,
         'selected_category': category,
         'selected_locality': locality,
         'min_price': min_price,
@@ -33,10 +34,13 @@ def property_list(request):
 
     return render(request, 'real_estate/property_list.html', context)
 
+
 def property_detail(request, property_id):
+
     property = get_object_or_404(
         Property,
-        id=property_id
+        id=property_id,
+        status='available'
     )
 
     return render(

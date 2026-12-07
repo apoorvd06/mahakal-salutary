@@ -1,0 +1,54 @@
+/* Compact Property Image Gallery */
+
+.compact-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.compact-gallery .gallery-item {
+    height: 130px;
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+.compact-gallery .gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 600px) {
+    .compact-gallery {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .compact-gallery .gallery-item {
+        height: 110px;
+    }
+}
+
+/* View Property Button */
+
+.view-details-button {
+    display: inline-block;
+    background: #171796;
+    color: #ffffff !important;
+    padding: 11px 22px;
+    border-radius: 7px;
+    text-decoration: none !important;
+    font-weight: 600;
+    font-size: 15px;
+    margin-top: 12px;
+    transition: 0.3s ease;
+}
+
+.view-details-button:hover {
+    background: #d4af37;
+    color: #ffffff !important;
+    transform: translateY(-2px);
+}

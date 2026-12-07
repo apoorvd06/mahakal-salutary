@@ -59,3 +59,39 @@ class PropertyImage(models.Model):
 
     def __str__(self):
         return f"Image - {self.property.title}"
+
+
+class PropertyVideo(models.Model):
+
+    property = models.ForeignKey(
+        Property,
+        on_delete=models.CASCADE,
+        related_name='videos'
+    )
+
+    VIDEO_TYPE_CHOICES = [
+        ('youtube', 'YouTube'),
+        ('upload', 'Uploaded Video'),
+    ]
+
+    video_type = models.CharField(
+        max_length=10,
+        choices=VIDEO_TYPE_CHOICES,
+        default='youtube'
+    )
+
+    video_url = models.URLField(
+        blank=True,
+        help_text="Paste the YouTube video URL."
+    )
+
+    video_file = models.FileField(
+        upload_to='property_videos/',
+        blank=True,
+        null=True
+    )
+
+    title = models.CharField(max_length=200, blank=True)
+
+    def __str__(self):
+        return f"Video - {self.property.title}"

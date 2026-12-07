@@ -7,8 +7,8 @@
 <section class="property-page">
 
     <div class="property-header">
-        <h1>Properties in Nagpur</h1>
-        <p>Find the right property for your future.</p>
+        <h1>Find Your Perfect Property</h1>
+        <p>Explore residential, commercial and land properties in Nagpur.</p>
     </div>
 
     <div class="property-container">
@@ -23,23 +23,14 @@
                 <label>Property Category</label>
 
                 <select name="category">
-
                     <option value="">All Categories</option>
 
-                    <option value="residential"
-                        {% if selected_category == 'residential' %}selected{% endif %}>
-                        Residential
+                    {% for value, label in categories %}
+                    <option value="{{ value }}"
+                        {% if selected_category == value %}selected{% endif %}>
+                        {{ label }}
                     </option>
-
-                    <option value="commercial"
-                        {% if selected_category == 'commercial' %}selected{% endif %}>
-                        Commercial
-                    </option>
-
-                    <option value="plot"
-                        {% if selected_category == 'plot' %}selected{% endif %}>
-                        Plots / Land
-                    </option>
+                    {% endfor %}
 
                 </select>
 
@@ -84,7 +75,10 @@
         <!-- PROPERTY RESULTS -->
         <div class="property-results">
 
-            <h2>Available Properties ({{ properties.count }})</h2>
+            <div class="results-heading">
+                <h2>Available Properties</h2>
+                <span>{{ properties.count }} Properties Found</span>
+            </div>
 
             <div class="property-grid">
 
@@ -101,12 +95,13 @@
                             <img
                                 src="{{ first_image.image.url }}"
                                 alt="{{ property.title }}"
+                                class="property-card-image"
                             >
 
                         {% else %}
 
                             <div class="no-image">
-                                No Image Available
+                                Property Image Coming Soon
                             </div>
 
                         {% endif %}
@@ -124,24 +119,24 @@
 
                         <h3>{{ property.title }}</h3>
 
-                        <p>📍 {{ property.locality }}, Nagpur</p>
+                        <p class="property-location">
+                            📍 {{ property.locality }}, Nagpur
+                        </p>
 
                         <h3 class="property-price">
                             ₹ {{ property.price|floatformat:0 }}
                         </h3>
 
-                        <p>{{ property.area_sqft }} sq. ft.</p>
-
-                        <p>
-                            Condition:
-                            {{ property.get_condition_display }}
-                        </p>
+                        <div class="property-meta">
+                            <span>{{ property.area_sqft }} sq. ft.</span>
+                            <span>{{ property.get_condition_display }}</span>
+                        </div>
 
                         <a
                             href="{% url 'real_estate:property_detail' property.id %}"
                             class="view-details-button"
                         >
-                            View Details
+                            View Property →
                         </a>
 
                     </div>
