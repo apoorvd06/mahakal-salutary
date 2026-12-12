@@ -1550,3 +1550,312 @@
         grid-template-columns: 1fr;
     }
 }
+
+/* =========================================================
+   MAHAKAL SALUTARY — LIQUID GLASS THEME OVERRIDES
+   Brand colours: Royal Blue #171796 | Gold #d4af37
+   Appended intentionally to preserve existing layout rules.
+========================================================= */
+
+:root {
+    --primary: #171796;
+    --gold: #d4af37;
+    --white: #ffffff;
+    --glass-white: rgba(255, 255, 255, 0.58);
+    --glass-blue: rgba(23, 23, 150, 0.78);
+    --glass-border: rgba(212, 175, 55, 0.34);
+    --glass-shadow: 0 12px 35px rgba(23, 23, 150, 0.12);
+}
+
+/* Shared glass surface */
+.navbar,
+.nav-links,
+.visual-card,
+.floating-card,
+.service-card,
+.contact-card,
+.why-card,
+.course-card,
+.course-filters input,
+.course-filters select,
+.property-filters,
+.property-card,
+.detail-main,
+.detail-sidebar {
+    background: rgba(255, 255, 255, 0.62);
+    border: 1px solid var(--glass-border);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    backdrop-filter: blur(18px) saturate(150%);
+    box-shadow: var(--glass-shadow);
+}
+
+/* Page backgrounds: soft blue-white glass canvas */
+.hero,
+.services,
+.about,
+.contact-section,
+.why-us,
+.course-section,
+.property-page,
+.property-detail-page {
+    background:
+        radial-gradient(circle at 12% 15%, rgba(212, 175, 55, 0.10), transparent 28%),
+        radial-gradient(circle at 88% 80%, rgba(23, 23, 150, 0.09), transparent 30%),
+        linear-gradient(135deg, #f7f8ff 0%, #eef0ff 52%, #fffdf7 100%);
+}
+
+/* Navigation */
+.navbar {
+    background: rgba(255, 255, 255, 0.76);
+    border-bottom: 1px solid rgba(212, 175, 55, 0.55);
+    box-shadow: 0 5px 24px rgba(23, 23, 150, 0.08);
+}
+.brand,
+.nav-links a,
+.nav-links .contact-btn,
+.menu-toggle {
+    color: var(--primary);
+}
+.nav-links .contact-btn,
+.menu-toggle {
+    background: rgba(23, 23, 150, 0.88);
+    color: #fff !important;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    border-radius: 12px;
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+}
+.nav-links .contact-btn:hover,
+.menu-toggle:hover {
+    background: var(--gold);
+    border-color: var(--gold);
+}
+
+/* Hero glass panel and floating cards */
+.hero .visual-card,
+.visual-card {
+    background: linear-gradient(145deg, rgba(23, 23, 150, 0.88), rgba(23, 23, 150, 0.68));
+    border: 1px solid rgba(212, 175, 55, 0.58);
+    -webkit-backdrop-filter: blur(22px) saturate(150%);
+    backdrop-filter: blur(22px) saturate(150%);
+    box-shadow: 0 20px 55px rgba(23, 23, 150, 0.24);
+}
+.hero .floating-card,
+.floating-card {
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid rgba(212, 175, 55, 0.40);
+    border-radius: 16px;
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    backdrop-filter: blur(18px) saturate(150%);
+    box-shadow: 0 12px 30px rgba(23, 23, 150, 0.14);
+}
+.hero-content h1,
+.hero h1,
+.about h2,
+.section-heading h2,
+.contact-heading h2,
+.why-heading h2,
+.course-heading h2,
+.property-header h1,
+.detail-header h1,
+.service-card h3,
+.course-card h3,
+.property-price,
+.detail-main h2,
+.detail-sidebar h2 {
+    color: var(--primary);
+}
+.hero-subtitle,
+.about-label,
+.section-heading span,
+.contact-heading span,
+.why-heading span,
+.course-heading p,
+.spec-grid strong,
+.service-number,
+.why-icon {
+    color: var(--gold);
+}
+
+/* Buttons */
+.hero-btn,
+.service-link,
+.course-filters button,
+.reset-filter,
+.property-filters button,
+.course-enquiry,
+.back-button,
+.contact-whatsapp,
+.view-details-button {
+    background: rgba(23, 23, 150, 0.88);
+    color: #fff !important;
+    border: 1px solid rgba(255, 255, 255, 0.42);
+    border-radius: 12px;
+    box-shadow: 0 7px 20px rgba(23, 23, 150, 0.16);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    transition: transform 0.28s ease, background 0.28s ease,
+                box-shadow 0.28s ease, border-color 0.28s ease;
+}
+.hero-btn:hover,
+.service-link:hover,
+.course-filters button:hover,
+.reset-filter:hover,
+.property-filters button:hover,
+.course-enquiry:hover,
+.back-button:hover,
+.contact-whatsapp:hover,
+.view-details-button:hover {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: #fff !important;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(212, 175, 55, 0.28);
+}
+.secondary-btn {
+    background: rgba(255, 255, 255, 0.48);
+    color: var(--primary) !important;
+    border: 1px solid var(--gold);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+}
+.secondary-btn:hover {
+    background: var(--gold);
+    color: #fff !important;
+}
+
+/* Cards */
+.service-card,
+.contact-card,
+.why-card,
+.course-card,
+.property-card,
+.detail-main,
+.detail-sidebar {
+    border-radius: 18px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease,
+                border-color 0.3s ease;
+}
+.service-card:hover,
+.contact-card:hover,
+.why-card:hover,
+.course-card:hover,
+.property-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--gold);
+    box-shadow: 0 18px 40px rgba(23, 23, 150, 0.17);
+}
+.service-card h3,
+.contact-card h3,
+.why-card h3,
+.course-card h3 {
+    color: var(--primary);
+}
+.service-card p,
+.contact-card p,
+.why-card p,
+.course-card p,
+.hero-content > p,
+.about p {
+    color: #4b4b63;
+}
+
+/* Filters and form controls */
+.course-filters input,
+.course-filters select,
+.property-filters input,
+.property-filters select {
+    box-sizing: border-box;
+    background: rgba(255, 255, 255, 0.72);
+    color: #252545;
+    border: 1px solid rgba(23, 23, 150, 0.18);
+    border-radius: 11px;
+    outline: none;
+}
+.course-filters input:focus,
+.course-filters select:focus,
+.property-filters input:focus,
+.property-filters select:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.16);
+}
+
+/* Skill and property headers */
+.skill-hero {
+    background: linear-gradient(135deg, rgba(23, 23, 150, 0.94), rgba(23, 23, 150, 0.78));
+    border-bottom: 3px solid var(--gold);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+}
+.skill-hero span,
+.featured-badge {
+    color: #fff;
+    background: var(--gold);
+}
+.course-domain {
+    background: rgba(212, 175, 55, 0.15);
+    color: var(--primary);
+    border: 1px solid rgba(212, 175, 55, 0.32);
+}
+
+/* Property page and gallery */
+.property-filters {
+    background: rgba(255, 255, 255, 0.68);
+    border-radius: 18px;
+}
+.property-card {
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.68);
+}
+.property-card img,
+.gallery-item img {
+    display: block;
+    transition: transform 0.45s ease;
+}
+.property-card:hover img,
+.gallery-item:hover img {
+    transform: scale(1.035);
+}
+.detail-main,
+.detail-sidebar {
+    background: rgba(255, 255, 255, 0.68);
+}
+.whatsapp-button {
+    background: #25D366;
+    color: #fff;
+    border-radius: 12px;
+}
+
+/* Footer keeps the brand's deep royal-blue anchor */
+.footer {
+    background: linear-gradient(135deg, #171796, #10105f);
+    color: #fff;
+}
+.footer h3,
+.footer-brand span {
+    color: var(--gold);
+}
+
+/* Mobile menu glass surface */
+@media (max-width: 900px) {
+    .nav-links {
+        background: rgba(255, 255, 255, 0.92);
+        border: 1px solid var(--glass-border);
+        border-radius: 16px;
+        -webkit-backdrop-filter: blur(20px);
+        backdrop-filter: blur(20px);
+        box-shadow: 0 14px 35px rgba(23, 23, 150, 0.16);
+    }
+}
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}

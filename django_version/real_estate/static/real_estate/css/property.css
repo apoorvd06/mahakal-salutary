@@ -1,16 +1,37 @@
+/* =====================================
+   MAHAKAL SALUTARY - LIQUID GLASS THEME
+   Brand: Royal Blue + Gold
+===================================== */
+
 /* Compact Property Image Gallery */
 
 .compact-gallery {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-    gap: 12px;
-    margin: 20px 0;
+    gap: 14px;
+    margin: 22px 0;
 }
 
 .compact-gallery .gallery-item {
     height: 130px;
     overflow: hidden;
-    border-radius: 10px;
+    border-radius: 14px;
+
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(212, 175, 55, 0.35);
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    box-shadow: 0 8px 25px rgba(23, 23, 150, 0.12);
+
+    transition: all 0.35s ease;
+}
+
+.compact-gallery .gallery-item:hover {
+    transform: translateY(-5px);
+    border-color: #d4af37;
+    box-shadow: 0 12px 30px rgba(23, 23, 150, 0.22);
 }
 
 .compact-gallery .gallery-item img {
@@ -18,37 +39,70 @@
     height: 100%;
     object-fit: cover;
     display: block;
+
+    transition: transform 0.5s ease;
 }
 
-/* Mobile responsiveness */
-
-@media (max-width: 600px) {
-    .compact-gallery {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .compact-gallery .gallery-item {
-        height: 110px;
-    }
+.compact-gallery .gallery-item:hover img {
+    transform: scale(1.08);
 }
+
 
 /* View Property Button */
 
 .view-details-button {
     display: inline-block;
-    background: #171796;
+
+    background: rgba(23, 23, 150, 0.88);
     color: #ffffff !important;
-    padding: 11px 22px;
-    border-radius: 7px;
+
+    padding: 12px 24px;
+    border-radius: 12px;
+
+    border: 1px solid rgba(255, 255, 255, 0.35);
+
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+
     text-decoration: none !important;
     font-weight: 600;
     font-size: 15px;
+
     margin-top: 12px;
-    transition: 0.3s ease;
+
+    box-shadow: 0 6px 20px rgba(23, 23, 150, 0.2);
+
+    transition: all 0.35s ease;
 }
 
 .view-details-button:hover {
     background: #d4af37;
     color: #ffffff !important;
-    transform: translateY(-2px);
+
+    border-color: #d4af37;
+
+    transform: translateY(-3px);
+
+    box-shadow: 0 10px 25px rgba(212, 175, 55, 0.35);
+}
+
+
+/* Mobile Responsiveness */
+
+@media (max-width: 600px) {
+
+    .compact-gallery {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .compact-gallery .gallery-item {
+        height: 110px;
+        border-radius: 12px;
+    }
+
+    .view-details-button {
+        padding: 10px 18px;
+        font-size: 14px;
+    }
 }
