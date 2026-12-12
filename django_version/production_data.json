@@ -1,0 +1,88 @@
+[
+{
+  "model": "auth.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$snrAmyTJFeTEwem6SJZlqf$6SH/UWf75mq6npkvUfUHzfqHAXejSU+RgOyHdJ+LCa0=",
+    "last_login": "2026-12-06T05:10:17.398Z",
+    "is_superuser": true,
+    "username": "apurv",
+    "first_name": "",
+    "last_name": "",
+    "email": "apoorvdeshmukh3@gmail.com",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-12-06T05:06:39.641Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "sessions.session",
+  "pk": "uwueb4l6gw7dfygbh8ow1zp5hv0ucrap",
+  "fields": {
+    "session_data": ".eJxVjMsOwiAQAP-FsyHlKXj07jeQ3WUrVQNJaU_GfzckPeh1ZjJvkWDfSto7r2nJ4iKUOP0yBHpyHSI_oN6bpFa3dUE5EnnYLm8t8-t6tH-DAr2MLZsZ0MbprHXQHK3xzmntMRs2SJjZeD_zZCirGCJFhQEtgSVEZ7UVny_b2jf7:1xa4Vt:Io7mxS3CNafOKanUnNEXlzWB0zoAZKLswFslYDaEFdg",
+    "expire_date": "2026-12-20T05:10:17.402Z"
+  }
+},
+{
+  "model": "real_estate.property",
+  "pk": 1,
+  "fields": {
+    "title": "2 BHK Residential Flat",
+    "category": "residential",
+    "locality": "Manish Nagar",
+    "area_sqft": "1200.00",
+    "price": "6500000.00",
+    "condition": "new",
+    "description": "Spacious 2 BHK flat in Manish Nagar Nagpur",
+    "status": "available",
+    "created_at": "2026-12-06T05:18:33.552Z",
+    "updated_at": "2026-12-06T09:30:21.732Z"
+  }
+},
+{
+  "model": "real_estate.propertyimage",
+  "pk": 1,
+  "fields": {
+    "property": 1,
+    "image": "property_images/Screenshot_2026-12-06_103022.png",
+    "caption": "a huge spacious room"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 1,
+  "fields": {
+    "action_time": "2026-12-06T05:18:33.556Z",
+    "user": [
+      "apurv"
+    ],
+    "content_type": [
+      "real_estate",
+      "property"
+    ],
+    "object_id": "1",
+    "object_repr": "2 BHK Residential Flat",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}, {\"added\": {\"name\": \"property image\", \"object\": \"Image - 2 BHK Residential Flat\"}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 2,
+  "fields": {
+    "action_time": "2026-12-06T09:30:21.740Z",
+    "user": [
+      "apurv"
+    ],
+    "content_type": [
+      "real_estate",
+      "property"
+    ],
+    "object_id": "1",
+    "object_repr": "2 BHK Residential Flat",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"name\": \"property image\", \"object\": \"Image - 2 BHK Residential Flat\", \"fields\": [\"Image\"]}}]"
+  }
+}
+]

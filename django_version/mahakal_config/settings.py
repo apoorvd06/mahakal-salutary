@@ -93,6 +93,10 @@ else:
         'default': {
             'ENGINE': 'django.db.backends.sqlite3',
             'NAME': BASE_DIR / 'db.sqlite3',
+            'USER': 'mahakal_user',
+            'PASSWORD': 'YOUR_DATABASE_PASSWORD',
+            'HOST': 'localhost',
+            'PORT': '5432',
         }
     }
 
